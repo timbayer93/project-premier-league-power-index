@@ -28,6 +28,16 @@
   The tab has two layouts, switched by the Scatter | Table toggle (scatter
   first): the scatter chart (xgScatter.js) or the table.
 
+  The third layout, Small multiples (xgSmallMultiples.js), has one chart per
+  team: its 10-match moving average of xG for and against over up to its last
+  3 seasons, ranked by this season's xG difference per match. It always shows
+  every match (the "Remove best & worst" box doesn't apply to it).
+
+  The fourth layout, Home / Away (xgHomeAway.js), is a barbell chart with one
+  row per team, from its away value to its home value, switching between xG
+  created and xG conceded. It uses the same window as the scatter and the table
+  (and, like the small multiples, ignores the "Remove best & worst" box).
+
   "Remove each team's best & worst match" (a tick box, off by default) takes
   out two matches per team: the one with the highest xG difference (xG minus
   xGA) and the one with the lowest, so a one-off result doesn't skew the
@@ -64,6 +74,8 @@ import {
   windowTitle,
 } from './leagueData.js';
 import { getCellShading, getColumnRanges } from './shading.js';
+import { buildSmallMultiple, renderXgSmallMultiples } from './xgSmallMultiples.js';
+import { buildHomeAway, rangeText, renderXgHomeAway } from './xgHomeAway.js';
 import { getTeamColor } from './teamColors.js';
 import { initXgScatter, renderXgScatter } from './xgScatter.js';
 
@@ -105,6 +117,8 @@ let columnRanges = {};
 let teamsLookup = new Map();
 let lastGw = 0;             // last completed gameweek
 let statsMode = 'perGame';  // 'perGame' | 'total'
+let layout = 'scatter';     // 'scatter' | 'table' | 'multiples' | 'homeaway'
+let homeAwayMeasure = 'created'; // 'created' | 'conceded' (the Offense | Defense toggle in Home / Away)
 let trimOutliers = false;   // "Remove each team's best & worst match" ticked
 let sortKey = 'xgd';
 let sortDir = -1;           // 1 = ascending, -1 = descending
@@ -189,6 +203,12 @@ async function loadRows() {
     // The same matches are left out of the lines (scatter trail and trend), too.
     const series = removed.length ? matches.filter((m) => !removed.includes(m)) : matches;
 
+    // This season's xG difference per match (always the current season, whatever the window says).
+    const seasonMatches = matches.filter((m) => m.season === state.latest_season);
+    const seasonXgd = seasonMatches.length
+      ? sum(seasonMatches, (m) => m.xg - m.opponent.xg) / seasonMatches.length
+      : null;
+
     // The team's most recent match in the last completed gameweek.
     const lastMatch = matches.find((m) => m.season === state.latest_season && m.gw === lastGw);
 
@@ -228,6 +248,9 @@ async function loadRows() {
       trendDividers: seasonDividers(series, MAX_LAST_N),
 
       scatterTrail,
+      seasonXgd,                               // for the small multiples' rank and label
+      multiple: buildSmallMultiple(matches),   // the small multiples' data: every match, never trimmed
+      homeAway: buildHomeAway(windowMatches),  // the Home / Away chart's data: the window, never trimmed
       span: getWindowSpan(windowMatches), // the window as asked for, whatever was taken out of it
 
       nextOpponentIds: next.map((f) => f.opponentId),
@@ -366,7 +389,13 @@ function renderNote() {
     : '';
 
   // The trend explainer lives under the table (index.html), so it only shows with the table.
-  document.getElementById('xgNote').textContent = `${windowDescription()} per team${flagNote}${trimNote}`;
+  // The small multiples and Home / Away don't use the "remove best & worst" box (and the small multiples
+  // don't use the window), so they get their own lines.
+  const lines = {
+    multiples: "last 3 seasons per team · ranked by this season's xG difference per match",
+    homeaway: `${windowDescription()} per team · home vs away`,
+  };
+  document.getElementById('xgNote').textContent = lines[layout] ?? `${windowDescription()} per team${flagNote}${trimNote}`;
   const over = state.seasonOnly ? '' : 'over the ';
   document.getElementById('xgScatterCoverage').textContent = `Per match ${over}${windowDescription()}${trimNote}`;
 }
@@ -385,6 +414,36 @@ function renderScatter() {
   })));
 }
 
+/** Small multiples: one chart per team, best xG difference this season first. */
+function renderMultiples() {
+  const ranked = rows.filter((row) => row.seasonXgd !== null).sort((a, b) => b.seasonXgd - a.seasonXgd);
+  const noMatchesYet = rows.filter((row) => row.seasonXgd === null);
+
+  const teams = [
+    ...ranked.map((row, i) => ({ ...row, rank: i + 1, xgd: row.seasonXgd })),
+    ...noMatchesYet.map((row) => ({ ...row, rank: null, xgd: null })),
+  ];
+  // The header names the two lines in their own colours.
+  const view = document.getElementById('xgMultiplesView');
+  view.style.setProperty('--xgm-for', FOR_COLOR);
+  view.style.setProperty('--xgm-against', AGAINST_COLOR);
+
+  renderXgSmallMultiples(document.getElementById('xgMultiples'), teams, teamsLookup, { for: FOR_COLOR, against: AGAINST_COLOR });
+}
+
+/** Home / Away: one barbell per team, for the chosen measure. */
+function renderHomeAway() {
+  const created = homeAwayMeasure === 'created';
+  document.getElementById('xgHomeAwayView').style.setProperty('--xgha-color', created ? FOR_COLOR : AGAINST_COLOR);
+
+  const sample = renderXgHomeAway(document.getElementById('xgHomeAway'), rows, teamsLookup, homeAwayMeasure);
+
+  document.getElementById('xgHaTitle').textContent = `Home vs away: expected goals ${created ? 'created' : 'conceded'} per match`;
+  document.getElementById('xgHaNote').textContent =
+    `Based on ${rangeText(sample.homeMatches)} home and ${rangeText(sample.awayMatches)} away matches per team. `
+    + 'It is recommended to look at the last 38 GWs (untick "This season only") so there are enough home and away matches in the sample.';
+}
+
 /* ---------- public ---------- */
 
 /** Loads the data for the selected competition and window, and draws the chart and table. */
@@ -393,6 +452,8 @@ export async function renderExpectedGoals() {
   renderNote();
   renderTable();
   renderScatter();
+  renderMultiples();
+  renderHomeAway();
 }
 
 /** Wires up the Team / Player and Per game / Total toggles and the sortable headers. */
@@ -402,17 +463,28 @@ export function initExpectedGoals() {
     document.getElementById('xgPlayerView').style.display = val === 'player' ? '' : 'none';
   });
 
-  // Scatter | Table. The Per game | Total toggle only applies to the table.
+  // Scatter | Table | Small multiples | Home / Away. The Per game | Total toggle only applies to the
+  // table, and the "remove best & worst" box to the scatter and the table.
   bindSegmented('xgLayout', (val) => {
-    const scatter = val === 'scatter';
-    document.getElementById('xgScatterView').style.display = scatter ? '' : 'none';
-    document.getElementById('xgTableView').style.display = scatter ? 'none' : '';
-    document.getElementById('xgStatsMode').style.display = scatter ? 'none' : '';
+    layout = val;
+    document.getElementById('xgScatterView').style.display = val === 'scatter' ? '' : 'none';
+    document.getElementById('xgTableView').style.display = val === 'table' ? '' : 'none';
+    document.getElementById('xgMultiplesView').style.display = val === 'multiples' ? '' : 'none';
+    document.getElementById('xgHomeAwayView').style.display = val === 'homeaway' ? '' : 'none';
+    document.getElementById('xgStatsMode').style.display = val === 'table' ? '' : 'none';
+    document.getElementById('xgTrimLabel').style.display = val === 'multiples' || val === 'homeaway' ? 'none' : '';
+    renderNote(); // the line above the chart depends on the layout
   });
 
   bindSegmented('xgStatsMode', (val) => {
     statsMode = val;
     renderTable();
+  });
+
+  // Home / Away: Offense | Defense.
+  bindSegmented('xgHaMeasure', (val) => {
+    homeAwayMeasure = val;
+    renderHomeAway();
   });
 
   // Remove each team's best & worst match. It changes the numbers behind the chart and the

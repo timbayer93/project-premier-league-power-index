@@ -19,7 +19,7 @@ import { FINISHING_STYLE, getCellShading, getColumnRanges } from './shading.js';
 const SORT_ASCENDING_FIRST = ['rank', 'team', 'def'];
 
 // Columns that get their min/max worked out for the shading function (shading.js).
-const NUMERIC_COLUMNS = ['overall', 'off', 'def', 'points', 'goal_diff', 'champion_pct', 'top4_pct', 'relegation_pct'];
+const NUMERIC_COLUMNS = ['overall', 'off', 'def', 'points', 'goal_diff', 'avg_points', 'champion_pct', 'top4_pct', 'relegation_pct'];
 
 let rows = [];
 let columnRanges = {};   // column -> { min, max }, worked out once per load
@@ -46,6 +46,7 @@ async function loadRows() {
       def: r.def * RATING_SCALE, // lower is better
       points: r.points,
       goal_diff: r.goal_diff,
+      avg_points: r.avg_points, // projected final points (average across the simulations)
       champion_pct: r.champion_pct * 100,
       top4_pct: r.top4_pct * 100,
       relegation_pct: r.relegation_pct * 100,
@@ -68,6 +69,11 @@ function formatRating(value) {
 
 function formatOverallRating(value) {
   return value.toFixed(1);
+}
+
+/** Projected final points to one decimal (81.6), or a dash when missing. */
+function formatProjectedPoints(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? value.toFixed(1) : '–';
 }
 
 function formatGoalDiff(value) {
@@ -105,6 +111,7 @@ function renderRow(row) {
       ${numberCell('def', row, formatRating(row.def))}
       ${numberCell('points', row, row.points)}
       ${numberCell('goal_diff', row, formatGoalDiff(row.goal_diff))}
+      ${numberCell('avg_points', row, formatProjectedPoints(row.avg_points))}
       ${numberCell('champion_pct', row, formatPercent(row.champion_pct))}
       ${numberCell('top4_pct', row, formatPercent(row.top4_pct))}
       ${numberCell('relegation_pct', row, formatPercent(row.relegation_pct))}

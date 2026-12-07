@@ -23,7 +23,7 @@ import { compareWithBlanksLast, crestHtml } from './utils.js';
 import { getProjections, getTeamsById } from './leagueData.js';
 import { getCellShading, getColumnRanges } from './shading.js';
 
-const NUMERIC_COLUMNS = ['xg', 'xga', 'cs', 'dcHits'];
+const NUMERIC_COLUMNS = ['win', 'xg', 'xga', 'cs', 'dcHits'];
 
 // First click sorts these smallest first (lower is better / A-Z / earliest);
 // everything else starts with the biggest number.
@@ -81,6 +81,7 @@ async function loadRows() {
       isHome: p.home,
       kickoff: kickoff.getTime(),
       kickoffText: formatKickoff(kickoff),
+      win: p.win_prob, // chance this team wins the match (0-1)
       xg: p.xg,
       xga: byFixtureAndTeam.get(`${p.fixture_id}-${p.opponent_id}`)?.xg ?? null,
       cs: p.xcs,
@@ -124,6 +125,7 @@ function renderRow(row) {
       <td class="col-left forecast-kickoff">${row.kickoffText}</td>
       <td class="col-left"><div class="team-cell">${crestHtml(row.team_id, teamsLookup)}<span class="team-name-full">${row.team}</span><span class="team-name-short">${row.team_short}</span></div></td>
       <td class="col-left"><span class="fixture-opponent">${crestHtml(row.opponentId, teamsLookup)}<span class="fixture-name">${row.opponentShort}</span> <span class="fixture-venue">(${row.isHome ? 'H' : 'A'})</span></span></td>
+      ${numberCell('win', row, formatChance(row.win))}
       ${numberCell('xg', row, formatNumber(row.xg, 2))}
       ${numberCell('xga', row, formatNumber(row.xga, 2))}
       ${numberCell('cs', row, formatChance(row.cs))}
@@ -138,7 +140,7 @@ function renderTable() {
 
   body.innerHTML = sorted.length
     ? sorted.map(renderRow).join('')
-    : `<tr><td colspan="7" class="col-left">No fixtures to forecast.</td></tr>`;
+    : `<tr><td colspan="8" class="col-left">No fixtures to forecast.</td></tr>`;
 
   document.querySelectorAll('#forecastTable thead th[data-key]').forEach((th) => {
     const isSorted = th.dataset.key === sortKey;
@@ -152,7 +154,7 @@ function renderTable() {
 /** Shown in place of the table if it could not be drawn (see renderMatchForecasts). */
 export function showForecastTableError() {
   document.getElementById('forecastBody').innerHTML =
-    `<tr><td colspan="7" class="col-left">This table could not be drawn (see the browser console).</td></tr>`;
+    `<tr><td colspan="8" class="col-left">This table could not be drawn (see the browser console).</td></tr>`;
 }
 
 /** Loads the next gameweek's projections for the selected competition and draws the table. */

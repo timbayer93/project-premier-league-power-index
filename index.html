@@ -258,6 +258,7 @@
             <th data-key="def" class="sortable">Defense<span class="arrow"></span></th>
             <th data-key="points" class="sortable">Points<span class="arrow"></span></th>
             <th data-key="goal_diff" class="sortable">Goal Diff.<span class="arrow"></span></th>
+            <th data-key="avg_points" class="sortable" title="xPTS: projected final points, the average across the season simulations">xPTS<span class="arrow"></span></th>
             <th data-key="champion_pct" class="sortable">Champions<span class="arrow"></span></th>
             <th data-key="top4_pct" class="sortable">Top 4<span class="arrow"></span></th>
             <th data-key="relegation_pct" class="sortable">Relegation<span class="arrow"></span></th>
@@ -379,6 +380,7 @@
           <th data-key="kickoff" class="sortable col-left">Kickoff<span class="arrow"></span></th>
           <th data-key="team" class="sortable col-left">Team<span class="arrow"></span></th>
           <th data-key="opponent" class="sortable col-left">Opponent<span class="arrow"></span></th>
+          <th data-key="win" class="sortable" title="Projected chance that the team wins the match">Win %<span class="arrow"></span></th>
           <th data-key="xg" class="sortable" title="Projected expected goals">xG<span class="arrow"></span></th>
           <th data-key="xga" class="sortable" title="Projected expected goals against (the opponent's xG)">xGA<span class="arrow"></span></th>
           <th data-key="cs" class="sortable" title="Projected clean sheet probability">Clean sheet<span class="arrow"></span></th>
@@ -513,8 +515,10 @@
             <div class="segmented" id="xgLayout" role="group" aria-label="Scatter or table">
               <button data-val="scatter" aria-pressed="true">Scatter</button>
               <button data-val="table" aria-pressed="false">Table</button>
+              <button data-val="multiples" aria-pressed="false">Small multiples</button>
+              <button data-val="homeaway" aria-pressed="false">Home / Away</button>
             </div>
-            <label class="filter-check" title="Leaves out each team's best and worst match by xG difference (xG minus xGA), so one-off results don't skew the averages.">
+            <label class="filter-check" id="xgTrimLabel" title="Leaves out each team's best and worst match by xG difference (xG minus xGA), so one-off results don't skew the averages.">
               <input type="checkbox" id="xgTrim"> Remove each team's best &amp; worst match
             </label>
           </div>
@@ -536,6 +540,32 @@
           <div id="xgScatter"></div>
           <div class="xg-scatter-legend">Each logo is a team's average per match over the window. The dashed cross is the league average. Click a team to see how its average built up, match by match, to where it is now. The first few running averages (up to 4, fewer for short windows) are left out of the line, because an average of only 1 to 3 matches is mostly noise, so a short window shows fewer points.</div>
         </div>
+      </div>
+
+      <!-- SMALL MULTIPLES -->
+      <div id="xgMultiplesView" style="display:none;">
+        <div class="xgm-head">
+          <h4 class="xgm-title">How are Premier League teams performing offensively and defensively?</h4>
+          <p class="xgm-subtitle">10-match moving average of <span class="xgm-for">Expected Goals Created</span> and <span class="xgm-against">Expected Goals Conceded</span>. xG difference based on this season only.</p>
+        </div>
+        <div class="xg-multiples" id="xgMultiples"></div>
+        <p class="table-footnote">Each chart is a team's 10-match moving average of xG for (green) and xG against (orange) over up to its last 3 seasons. A dashed line marks the start of a season. Teams are ranked by this season's xG difference per match, shown above each chart. A promoted team's average starts afresh, and its first 4 matches are left out because an average of so few is mostly noise. All charts share one scale.</p>
+      </div>
+
+      <!-- HOME / AWAY -->
+      <div id="xgHomeAwayView" style="display:none;">
+        <div class="xgm-head">
+          <h4 class="xgm-title" id="xgHaTitle">Home vs away: expected goals created per match</h4>
+          <p class="xgm-subtitle">Each bar runs from a team's away value (black bar) to its home value (club badge). Teams are sorted by their home value, highest first.</p>
+        </div>
+        <div class="xgha-controls">
+          <div class="segmented" id="xgHaMeasure" role="group" aria-label="Offense or defense">
+            <button data-val="created" aria-pressed="true">Offense · xG created</button>
+            <button data-val="conceded" aria-pressed="false">Defense · xG conceded</button>
+          </div>
+        </div>
+        <div class="xgha" id="xgHomeAway"></div>
+        <p class="table-footnote" id="xgHaNote"></p>
       </div>
 
       <!-- TABLE -->
