@@ -439,6 +439,10 @@ function renderHomeAway() {
   const sample = renderXgHomeAway(document.getElementById('xgHomeAway'), rows, teamsLookup, homeAwayMeasure);
 
   document.getElementById('xgHaTitle').textContent = `Home vs away: expected goals ${created ? 'created' : 'conceded'} per match`;
+  document.getElementById('xgHaSubtitle').textContent =
+    "Each bar runs from a team's away value (black bar) to its home value (club badge). Teams are sorted by their home value, "
+    + (created ? 'highest first' : 'lowest first, so the best defense is at the top')
+    + (sample.leagueAverage === null ? '.' : `. The thick grey line is the league average (${sample.leagueAverage.toFixed(2)}).`);
   document.getElementById('xgHaNote').textContent =
     `Based on ${rangeText(sample.homeMatches)} home and ${rangeText(sample.awayMatches)} away matches per team. `
     + 'It is recommended to look at the last 38 GWs (untick "This season only") so there are enough home and away matches in the sample.';

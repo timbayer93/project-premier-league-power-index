@@ -420,16 +420,44 @@ table.data-table tbody tr.row-highlight td.sticky-col--edge{
 /* ---------- Expected Goals: home / away barbell ---------- */
 #xgHomeAwayView{--xgha-color:#1B3A2B;} /* set from expectedGoals.js: green for xG created, orange for conceded */
 .xgha-controls{margin:0 0 12px;}
-.xgha{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:6px 0;}
-.xgha-row{display:grid; grid-template-columns:132px minmax(0, 1fr); align-items:center; height:34px; padding:0 12px;}
+.xgha{
+  --xgha-pad:12px; --xgha-name-col:132px; --xgha-margin:46px; /* the rows and the layer behind them share these */
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:6px 0;
+}
+.xgha-body{position:relative;}
+/* Behind all the rows: the gridlines and the league-average line, unbroken from the top axis to the bottom one. */
+.xgha-underlay{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  display:grid; grid-template-columns:var(--xgha-name-col) minmax(0, 1fr); padding:0 var(--xgha-pad);
+}
+.xgha-row{
+  position:relative; z-index:1; /* above the layer behind */
+  display:grid; grid-template-columns:var(--xgha-name-col) minmax(0, 1fr); align-items:center; height:34px; padding:0 var(--xgha-pad);
+}
 .xgha-row + .xgha-row{border-top:1px solid var(--paper);}
 .xgha-name{min-width:0; font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.xgha-axis{height:26px;}
-.xgha-axis + .xgha-row{border-top:0;}
+.xgha-track{position:relative; height:100%; margin:0 var(--xgha-margin);} /* the margins leave room for the values beside each end */
+
+.xgha-grid{position:absolute; top:0; bottom:0; width:1px; background:var(--line); opacity:0.7; transform:translateX(-0.5px);}
+.xgha-grid--minor{opacity:0.35;}
+.xgha-league{position:absolute; top:0; bottom:0; width:4px; transform:translateX(-2px); background:#8A867B; opacity:0.75;}
+.xgha-league-label{
+  position:absolute; top:6px; transform:translateX(-50%); white-space:nowrap; padding:0 4px; background:#fff;
+  font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600; color:var(--ink-soft);
+}
+
+/* the axis above and below the chart */
 .xgha-axis .xgha-name{font-size:11px; font-weight:400; color:var(--ink-soft);}
-.xgha-track{position:relative; height:100%; margin:0 46px;} /* the margins leave room for the values beside each end */
-.xgha-tick{position:absolute; top:50%; transform:translate(-50%, -50%); font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft);}
-.xgha-grid{position:absolute; top:0; bottom:0; width:1px; background:var(--line); opacity:0.55; transform:translateX(-0.5px);}
+.xgha-axis + .xgha-row, .xgha-row + .xgha-axis{border-top:0;}
+.xgha-axis--top{height:48px; align-items:end;}
+.xgha-axis--bottom{height:40px; align-items:start;}
+.xgha-tick{position:absolute; transform:translateX(-50%); padding:0 2px; background:#fff; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft);} /* white, so the league line doesn't run through the text */
+.xgha-axis--top .xgha-tick{bottom:6px;}
+.xgha-axis--bottom .xgha-tick{top:9px;}
+.xgha-axisline{position:absolute; top:0; left:0; right:0; height:1px; background:var(--ink-soft);}
+.xgha-mark{position:absolute; top:0; width:1px; height:5px; background:var(--ink-soft); transform:translateX(-0.5px);}
+
+/* the bars */
 .xgha-bar{position:absolute; top:50%; height:8px; transform:translateY(-50%); background:var(--xgha-color); opacity:0.35; border-radius:4px;}
 .xgha-away{position:absolute; top:50%; width:4px; height:22px; transform:translate(-50%, -50%); background:#111; border-radius:1px; z-index:2;}
 .xgha-home{
@@ -438,14 +466,17 @@ table.data-table tbody tr.row-highlight td.sticky-col--edge{
   background:#fff; border:2px solid var(--xgha-color); border-radius:50%;
 }
 .xgha-home .crest, .xgha-home .crest-fallback{width:16px; height:16px; font-size:8px;}
-.xgha-val{position:absolute; top:50%; transform:translateY(-50%); font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; z-index:1;}
+.xgha-val{position:absolute; top:50%; transform:translateY(-50%); font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; z-index:1;
+  text-shadow:-1px 0 #fff, 1px 0 #fff, 0 -1px #fff, 0 1px #fff, 0 0 3px #fff; /* a thin white halo, so a value stays readable over the gridlines and the league line */
+}
 .xgha-none{position:absolute; inset:0; display:flex; align-items:center; font-size:12px; color:var(--ink-soft);}
 @media (max-width:640px){
-  .xgha-row{grid-template-columns:40px minmax(0, 1fr); padding:0 8px;}
-  .xgha-track{margin:0 38px;}
+  .xgha{--xgha-pad:8px; --xgha-name-col:40px; --xgha-margin:38px;}
   .xgha-val{font-size:11px;}
   .xgha-home{width:22px; height:22px;}
   .xgha-home .crest, .xgha-home .crest-fallback{width:14px; height:14px;}
+  .xgha-tick--minor{display:none;} /* a phone is too narrow for a label at every 0.25: label the halves */
+  .xgha-league-label{font-size:10px;}
 }
 
 @media (max-width:1099px){ .xg-multiples{grid-template-columns:repeat(3, minmax(0, 1fr));} }
