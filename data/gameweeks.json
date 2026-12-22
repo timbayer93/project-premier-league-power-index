@@ -279,19 +279,19 @@
     "season": 26,
     "gw": 16,
     "match_date": "2026-12-19T00:00:00.000",
-    "finished": false
+    "finished": true
   },
   {
     "season": 26,
     "gw": 16,
     "match_date": "2026-12-20T00:00:00.000",
-    "finished": false
+    "finished": true
   },
   {
     "season": 26,
     "gw": 16,
     "match_date": "2026-12-21T00:00:00.000",
-    "finished": false
+    "finished": true
   },
   {
     "season": 26,
