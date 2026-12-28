@@ -166,7 +166,7 @@
     "season": 26,
     "match_date": "2026-12-27T19:00:00.000",
     "fixture_id": 163,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -234,7 +234,7 @@
     "opponent_id": 14,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-07T16:30:00.000",
     "fixture_id": 231,
     "finished": false,
     "home": true
@@ -244,7 +244,7 @@
     "opponent_id": 40,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-11T20:00:00.000",
     "fixture_id": 247,
     "finished": false,
     "home": false
@@ -254,7 +254,7 @@
     "opponent_id": 54,
     "gw": 26,
     "season": 26,
-    "match_date": "2027-02-20T15:00:00.000",
+    "match_date": "2027-02-20T12:30:00.000",
     "fixture_id": 251,
     "finished": false,
     "home": true
@@ -264,7 +264,7 @@
     "opponent_id": 1,
     "gw": 27,
     "season": 26,
-    "match_date": "2027-02-27T15:00:00.000",
+    "match_date": "2027-02-28T16:30:00.000",
     "fixture_id": 268,
     "finished": false,
     "home": false
@@ -546,7 +546,7 @@
     "season": 26,
     "match_date": "2026-12-27T14:00:00.000",
     "fixture_id": 162,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -624,7 +624,7 @@
     "opponent_id": 14,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-10T19:30:00.000",
     "fixture_id": 242,
     "finished": false,
     "home": true
@@ -926,7 +926,7 @@
     "season": 26,
     "match_date": "2026-12-27T16:30:00.000",
     "fixture_id": 168,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -994,7 +994,7 @@
     "opponent_id": 8,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-06T17:30:00.000",
     "fixture_id": 238,
     "finished": false,
     "home": true
@@ -1004,7 +1004,7 @@
     "opponent_id": 36,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-09T20:15:00.000",
     "fixture_id": 248,
     "finished": false,
     "home": true
@@ -1014,7 +1014,7 @@
     "opponent_id": 17,
     "gw": 26,
     "season": 26,
-    "match_date": "2027-02-20T15:00:00.000",
+    "match_date": "2027-02-21T16:30:00.000",
     "fixture_id": 259,
     "finished": false,
     "home": false
@@ -1024,7 +1024,7 @@
     "opponent_id": 3,
     "gw": 27,
     "season": 26,
-    "match_date": "2027-02-27T15:00:00.000",
+    "match_date": "2027-02-28T16:30:00.000",
     "fixture_id": 268,
     "finished": false,
     "home": true
@@ -1306,7 +1306,7 @@
     "season": 26,
     "match_date": "2026-12-26T17:30:00.000",
     "fixture_id": 166,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -1384,7 +1384,7 @@
     "opponent_id": 56,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-09T19:30:00.000",
     "fixture_id": 246,
     "finished": false,
     "home": true
@@ -1394,7 +1394,7 @@
     "opponent_id": 14,
     "gw": 26,
     "season": 26,
-    "match_date": "2027-02-20T15:00:00.000",
+    "match_date": "2027-02-21T14:00:00.000",
     "fixture_id": 257,
     "finished": false,
     "home": false
@@ -1404,7 +1404,7 @@
     "opponent_id": 43,
     "gw": 27,
     "season": 26,
-    "match_date": "2027-02-27T15:00:00.000",
+    "match_date": "2027-02-27T12:30:00.000",
     "fixture_id": 266,
     "finished": false,
     "home": true
@@ -1686,7 +1686,7 @@
     "season": 26,
     "match_date": "2026-12-26T12:30:00.000",
     "fixture_id": 161,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -1754,7 +1754,7 @@
     "opponent_id": 91,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-05T20:00:00.000",
     "fixture_id": 237,
     "finished": false,
     "home": true
@@ -1764,7 +1764,7 @@
     "opponent_id": 11,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-10T19:30:00.000",
     "fixture_id": 244,
     "finished": false,
     "home": false
@@ -1784,7 +1784,7 @@
     "opponent_id": 54,
     "gw": 27,
     "season": 26,
-    "match_date": "2027-02-27T15:00:00.000",
+    "match_date": "2027-02-26T20:00:00.000",
     "fixture_id": 265,
     "finished": false,
     "home": false
@@ -2066,7 +2066,7 @@
     "season": 26,
     "match_date": "2026-12-26T15:00:00.000",
     "fixture_id": 164,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -2134,7 +2134,7 @@
     "opponent_id": 4,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-07T14:00:00.000",
     "fixture_id": 234,
     "finished": false,
     "home": true
@@ -2144,7 +2144,7 @@
     "opponent_id": 2,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-10T19:30:00.000",
     "fixture_id": 244,
     "finished": false,
     "home": true
@@ -2446,7 +2446,7 @@
     "season": 26,
     "match_date": "2026-12-27T16:30:00.000",
     "fixture_id": 168,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -2524,7 +2524,7 @@
     "opponent_id": 54,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-10T19:30:00.000",
     "fixture_id": 245,
     "finished": false,
     "home": false
@@ -2534,7 +2534,7 @@
     "opponent_id": 1,
     "gw": 26,
     "season": 26,
-    "match_date": "2027-02-20T15:00:00.000",
+    "match_date": "2027-02-21T16:30:00.000",
     "fixture_id": 259,
     "finished": false,
     "home": true
@@ -2826,7 +2826,7 @@
     "season": 26,
     "match_date": "2026-12-27T19:00:00.000",
     "fixture_id": 163,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -2904,7 +2904,7 @@
     "opponent_id": 94,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-09T19:30:00.000",
     "fixture_id": 243,
     "finished": false,
     "home": true
@@ -3206,7 +3206,7 @@
     "season": 26,
     "match_date": "2026-12-26T15:00:00.000",
     "fixture_id": 167,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -3274,7 +3274,7 @@
     "opponent_id": 6,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-06T12:30:00.000",
     "fixture_id": 236,
     "finished": false,
     "home": true
@@ -3284,7 +3284,7 @@
     "opponent_id": 3,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-11T20:00:00.000",
     "fixture_id": 247,
     "finished": false,
     "home": true
@@ -3586,7 +3586,7 @@
     "season": 26,
     "match_date": "2026-12-26T15:00:00.000",
     "fixture_id": 164,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -3664,7 +3664,7 @@
     "opponent_id": 88,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-09T19:30:00.000",
     "fixture_id": 246,
     "finished": false,
     "home": false
@@ -3966,7 +3966,7 @@
     "season": 26,
     "match_date": "2026-12-26T15:00:00.000",
     "fixture_id": 170,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -4034,7 +4034,7 @@
     "opponent_id": 40,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-06T12:30:00.000",
     "fixture_id": 236,
     "finished": false,
     "home": false
@@ -4044,7 +4044,7 @@
     "opponent_id": 43,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-10T20:15:00.000",
     "fixture_id": 250,
     "finished": false,
     "home": true
@@ -4054,7 +4054,7 @@
     "opponent_id": 36,
     "gw": 26,
     "season": 26,
-    "match_date": "2027-02-20T15:00:00.000",
+    "match_date": "2027-02-22T20:00:00.000",
     "fixture_id": 254,
     "finished": false,
     "home": false
@@ -4064,7 +4064,7 @@
     "opponent_id": 14,
     "gw": 27,
     "season": 26,
-    "match_date": "2027-02-27T15:00:00.000",
+    "match_date": "2027-02-27T17:30:00.000",
     "fixture_id": 270,
     "finished": false,
     "home": true
@@ -4346,7 +4346,7 @@
     "season": 26,
     "match_date": "2026-12-26T15:00:00.000",
     "fixture_id": 167,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -4424,7 +4424,7 @@
     "opponent_id": 31,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-09T19:30:00.000",
     "fixture_id": 243,
     "finished": false,
     "home": false
@@ -4726,7 +4726,7 @@
     "season": 26,
     "match_date": "2026-12-26T12:30:00.000",
     "fixture_id": 161,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -4804,7 +4804,7 @@
     "opponent_id": 91,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-09T19:30:00.000",
     "fixture_id": 241,
     "finished": false,
     "home": true
@@ -4824,7 +4824,7 @@
     "opponent_id": 8,
     "gw": 27,
     "season": 26,
-    "match_date": "2027-02-27T15:00:00.000",
+    "match_date": "2027-02-28T14:00:00.000",
     "fixture_id": 261,
     "finished": false,
     "home": true
@@ -5106,7 +5106,7 @@
     "season": 26,
     "match_date": "2026-12-26T15:00:00.000",
     "fixture_id": 165,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -5184,7 +5184,7 @@
     "opponent_id": 1,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-09T20:15:00.000",
     "fixture_id": 248,
     "finished": false,
     "home": false
@@ -5194,7 +5194,7 @@
     "opponent_id": 6,
     "gw": 26,
     "season": 26,
-    "match_date": "2027-02-20T15:00:00.000",
+    "match_date": "2027-02-22T20:00:00.000",
     "fixture_id": 254,
     "finished": false,
     "home": true
@@ -5486,7 +5486,7 @@
     "season": 26,
     "match_date": "2026-12-26T20:00:00.000",
     "fixture_id": 169,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -5554,7 +5554,7 @@
     "opponent_id": 54,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-07T14:00:00.000",
     "fixture_id": 235,
     "finished": false,
     "home": false
@@ -5564,7 +5564,7 @@
     "opponent_id": 6,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-10T20:15:00.000",
     "fixture_id": 250,
     "finished": false,
     "home": false
@@ -5574,7 +5574,7 @@
     "opponent_id": 4,
     "gw": 26,
     "season": 26,
-    "match_date": "2027-02-20T15:00:00.000",
+    "match_date": "2027-02-20T17:30:00.000",
     "fixture_id": 258,
     "finished": false,
     "home": true
@@ -5584,7 +5584,7 @@
     "opponent_id": 88,
     "gw": 27,
     "season": 26,
-    "match_date": "2027-02-27T15:00:00.000",
+    "match_date": "2027-02-27T12:30:00.000",
     "fixture_id": 266,
     "finished": false,
     "home": false
@@ -5866,7 +5866,7 @@
     "season": 26,
     "match_date": "2026-12-26T15:00:00.000",
     "fixture_id": 170,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -5934,7 +5934,7 @@
     "opponent_id": 2,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-05T20:00:00.000",
     "fixture_id": 237,
     "finished": false,
     "home": false
@@ -5944,7 +5944,7 @@
     "opponent_id": 7,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-09T19:30:00.000",
     "fixture_id": 241,
     "finished": false,
     "home": false
@@ -6246,7 +6246,7 @@
     "season": 26,
     "match_date": "2026-12-26T20:00:00.000",
     "fixture_id": 169,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -6314,7 +6314,7 @@
     "opponent_id": 11,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-07T14:00:00.000",
     "fixture_id": 234,
     "finished": false,
     "home": false
@@ -6324,7 +6324,7 @@
     "opponent_id": 8,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-10T19:30:00.000",
     "fixture_id": 249,
     "finished": false,
     "home": true
@@ -6334,7 +6334,7 @@
     "opponent_id": 43,
     "gw": 26,
     "season": 26,
-    "match_date": "2027-02-20T15:00:00.000",
+    "match_date": "2027-02-20T17:30:00.000",
     "fixture_id": 258,
     "finished": false,
     "home": false
@@ -6626,7 +6626,7 @@
     "season": 26,
     "match_date": "2026-12-26T17:30:00.000",
     "fixture_id": 166,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -6694,7 +6694,7 @@
     "opponent_id": 3,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-07T16:30:00.000",
     "fixture_id": 231,
     "finished": false,
     "home": false
@@ -6704,7 +6704,7 @@
     "opponent_id": 9,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-10T19:30:00.000",
     "fixture_id": 242,
     "finished": false,
     "home": false
@@ -6714,7 +6714,7 @@
     "opponent_id": 88,
     "gw": 26,
     "season": 26,
-    "match_date": "2027-02-20T15:00:00.000",
+    "match_date": "2027-02-21T14:00:00.000",
     "fixture_id": 257,
     "finished": false,
     "home": true
@@ -6724,7 +6724,7 @@
     "opponent_id": 6,
     "gw": 27,
     "season": 26,
-    "match_date": "2027-02-27T15:00:00.000",
+    "match_date": "2027-02-27T17:30:00.000",
     "fixture_id": 270,
     "finished": false,
     "home": false
@@ -7006,7 +7006,7 @@
     "season": 26,
     "match_date": "2026-12-27T14:00:00.000",
     "fixture_id": 162,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -7074,7 +7074,7 @@
     "opponent_id": 1,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-06T17:30:00.000",
     "fixture_id": 238,
     "finished": false,
     "home": false
@@ -7084,7 +7084,7 @@
     "opponent_id": 4,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-10T19:30:00.000",
     "fixture_id": 249,
     "finished": false,
     "home": false
@@ -7104,7 +7104,7 @@
     "opponent_id": 7,
     "gw": 27,
     "season": 26,
-    "match_date": "2027-02-27T15:00:00.000",
+    "match_date": "2027-02-28T14:00:00.000",
     "fixture_id": 261,
     "finished": false,
     "home": false
@@ -7386,7 +7386,7 @@
     "season": 26,
     "match_date": "2026-12-26T15:00:00.000",
     "fixture_id": 165,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -7454,7 +7454,7 @@
     "opponent_id": 43,
     "gw": 24,
     "season": 26,
-    "match_date": "2027-02-06T15:00:00.000",
+    "match_date": "2027-02-07T14:00:00.000",
     "fixture_id": 235,
     "finished": false,
     "home": true
@@ -7464,7 +7464,7 @@
     "opponent_id": 17,
     "gw": 25,
     "season": 26,
-    "match_date": "2027-02-10T20:00:00.000",
+    "match_date": "2027-02-10T19:30:00.000",
     "fixture_id": 245,
     "finished": false,
     "home": true
@@ -7474,7 +7474,7 @@
     "opponent_id": 3,
     "gw": 26,
     "season": 26,
-    "match_date": "2027-02-20T15:00:00.000",
+    "match_date": "2027-02-20T12:30:00.000",
     "fixture_id": 251,
     "finished": false,
     "home": false
@@ -7484,7 +7484,7 @@
     "opponent_id": 2,
     "gw": 27,
     "season": 26,
-    "match_date": "2027-02-27T15:00:00.000",
+    "match_date": "2027-02-26T20:00:00.000",
     "fixture_id": 265,
     "finished": false,
     "home": true
