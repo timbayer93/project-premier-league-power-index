@@ -176,7 +176,7 @@
     "season": 26,
     "match_date": "2026-12-30T19:30:00.000",
     "fixture_id": 175,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -556,7 +556,7 @@
     "season": 26,
     "match_date": "2026-12-30T19:30:00.000",
     "fixture_id": 172,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -936,7 +936,7 @@
     "season": 26,
     "match_date": "2026-12-30T19:30:00.000",
     "fixture_id": 178,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -1316,7 +1316,7 @@
     "season": 26,
     "match_date": "2026-12-29T19:30:00.000",
     "fixture_id": 176,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -1696,7 +1696,7 @@
     "season": 26,
     "match_date": "2026-12-29T19:30:00.000",
     "fixture_id": 176,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -2076,7 +2076,7 @@
     "season": 26,
     "match_date": "2026-12-29T20:15:00.000",
     "fixture_id": 174,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -2456,7 +2456,7 @@
     "season": 26,
     "match_date": "2026-12-30T19:30:00.000",
     "fixture_id": 179,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -2836,7 +2836,7 @@
     "season": 26,
     "match_date": "2026-12-30T19:30:00.000",
     "fixture_id": 173,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -3216,7 +3216,7 @@
     "season": 26,
     "match_date": "2026-12-30T20:15:00.000",
     "fixture_id": 177,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -3596,7 +3596,7 @@
     "season": 26,
     "match_date": "2026-12-30T19:30:00.000",
     "fixture_id": 178,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -3976,7 +3976,7 @@
     "season": 26,
     "match_date": "2026-12-29T19:30:00.000",
     "fixture_id": 180,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -4356,7 +4356,7 @@
     "season": 26,
     "match_date": "2026-12-30T19:30:00.000",
     "fixture_id": 172,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -4736,7 +4736,7 @@
     "season": 26,
     "match_date": "2026-12-30T20:15:00.000",
     "fixture_id": 171,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -5116,7 +5116,7 @@
     "season": 26,
     "match_date": "2026-12-29T19:30:00.000",
     "fixture_id": 180,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -5496,7 +5496,7 @@
     "season": 26,
     "match_date": "2026-12-29T20:15:00.000",
     "fixture_id": 174,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -5876,7 +5876,7 @@
     "season": 26,
     "match_date": "2026-12-30T19:30:00.000",
     "fixture_id": 173,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -6256,7 +6256,7 @@
     "season": 26,
     "match_date": "2026-12-30T19:30:00.000",
     "fixture_id": 179,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
@@ -6636,7 +6636,7 @@
     "season": 26,
     "match_date": "2026-12-30T20:15:00.000",
     "fixture_id": 171,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -7016,7 +7016,7 @@
     "season": 26,
     "match_date": "2026-12-30T20:15:00.000",
     "fixture_id": 177,
-    "finished": false,
+    "finished": true,
     "home": false
   },
   {
@@ -7396,7 +7396,7 @@
     "season": 26,
     "match_date": "2026-12-30T19:30:00.000",
     "fixture_id": 175,
-    "finished": false,
+    "finished": true,
     "home": true
   },
   {
